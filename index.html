@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಕನ್ನಡ ವಾಯ್ಸ್ ಸೇವಾ</title>
+<style>
+body{font-family:sans-serif;text-align:center;background:#FFF8E1;padding:20px}
+h1{color:#E65100}
+button{background:#E65100;color:white;border:none;padding:15px 25px;font-size:18px;border-radius:10px}
+.card{background:white;padding:20px;border-radius:15px;margin-top:20px;box-shadow:0 2px 10px #ccc}
+</style>
+</head>
+<body>
+<h1>🎤 ಕನ್ನಡ ವಾಯ್ಸ್ ಸೇವಾ</h1>
+<p>ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ</p>
+<button onclick="start()">🎤 ಮಾತನಾಡಲು ಇಲ್ಲಿ ಒತ್ತಿ</button>
+<div class="card">
+<p><b>ನೀವು ಹೇಳಿದ್ದು:</b></p>
+<p id="result">ಇನ್ನೂ ಏನೂ ಹೇಳಿಲ್ಲ...</p>
+</div>
+<div class="card">
+<h3>ಸೇವೆಗಳು</h3>
+<p>✅ ಆಧಾರ್ ಮಾಹಿತಿ<br>✅ ರೇಷನ್ ಕಾರ್ಡ್<br>✅ ಪಿಂಚಣಿ ಮಾಹಿತಿ<br>✅ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು</p>
+</div>
+<p>Made with ❤️ in Karnataka</p>
+<script>
+function start(){
+let r = document.getElementById("result");
+r.innerText = "ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ... ಮಾತನಾಡಿ";
+let rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+rec.lang = "kn-IN";
+rec.onresult = function(e){
+let text = e.results[0][0].transcript;
+r.innerText = text;
+let s = new SpeechSynthesisUtterance("ನೀವು ಹೇಳಿದ್ದು " + text);
+s.lang = "kn-IN";
+speechSynthesis.speak(s);
+};
+rec.start();
+}
+</script>
+</body>
+</html>
